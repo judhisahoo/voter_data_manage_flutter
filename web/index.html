@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="develop hybrid mobile app with Flutter and requirement as bellow. 1) Login screen. 2) Drawer menu with dashboard UI will looks as per user role. Means two different drawer for support and admin user after login 3) Search Data with a text box. User can search multiple data by comma separated. 4) Once user enter data for search then system perform bellow action.      A) check the data in cache if exist it return data present       B) if not exists in cache then check local data base, if exists return data      C) if not exists in database then call 3rd party API to collect the data. Then store in cache as well store in database 4) Data list with filter, sorting, Search on name with pagination. Only Admin user disable/delete store data  4) Profile Edit. 5) Only admin user can "manage user", that is, can view user List, Add a user, Edit user , Delete user, block user 6) After user creation email notification can send to the said user.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="voter_data_manage">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>voter_data_manage</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
