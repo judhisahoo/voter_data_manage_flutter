@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:voter_data_manage/presentation/auth/bloc/auth_bloc.dart';
 import 'package:voter_data_manage/presentation/auth/bloc/auth_event.dart';
+import 'package:voter_data_manage/presentation/change_password/change_password_screen.dart';
+import 'package:voter_data_manage/presentation/profile_screen.dart';
 import 'package:voter_data_manage/presentation/search_data_screen.dart';
 import 'package:voter_data_manage/presentation/voter_list/manage_voter_data_screen.dart';
 
@@ -37,7 +39,7 @@ class SupportDrawer extends StatelessWidget {
             leading: const Icon(Icons.search),
             title: const Text('Search Data'),
             onTap: () {
-              Navigator.pop(context); // Close the drawer
+              Navigator.pop(context);
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const SearchDataScreen()),
@@ -60,7 +62,22 @@ class SupportDrawer extends StatelessWidget {
             leading: const Icon(Icons.person),
             title: const Text('Profile'),
             onTap: () {
-              // Navigate to Profile
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfileScreen()),
+              );
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.lock),
+            title: const Text('Change Password'),
+            onTap: () {
+               Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ChangePasswordScreen()),
+              );
             },
           ),
           const Divider(),

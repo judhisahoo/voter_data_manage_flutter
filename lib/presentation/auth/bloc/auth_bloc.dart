@@ -42,5 +42,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await logout(const NoParams());
       emit(AuthUnauthenticated());
     });
+
+    // Listen for the new UserUpdated event
+    on<UserUpdated>((event, emit) {
+      emit(AuthAuthenticated(user: event.user));
+    });
   }
 }

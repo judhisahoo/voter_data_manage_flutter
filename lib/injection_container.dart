@@ -17,9 +17,11 @@ import 'package:voter_data_manage/data/voter_list/datasources/voter_list_remote_
 import 'package:voter_data_manage/data/voter_list/datasources/voter_list_remote_data_source_impl.dart';
 import 'package:voter_data_manage/data/voter_list/repositories/voter_list_repository_impl.dart';
 import 'package:voter_data_manage/domain/auth/repositories/auth_repository.dart';
+import 'package:voter_data_manage/domain/auth/usecases/change_password.dart';
 import 'package:voter_data_manage/domain/auth/usecases/get_logged_in_user.dart';
 import 'package:voter_data_manage/domain/auth/usecases/login.dart';
 import 'package:voter_data_manage/domain/auth/usecases/logout.dart';
+import 'package:voter_data_manage/domain/auth/usecases/update_profile.dart';
 import 'package:voter_data_manage/domain/search/repositories/search_repository.dart';
 import 'package:voter_data_manage/domain/search/usecases/search_voter.dart';
 import 'package:voter_data_manage/domain/voter_list/repositories/voter_list_repository.dart';
@@ -28,6 +30,8 @@ import 'package:voter_data_manage/domain/voter_list/usecases/disable_voter.dart'
 import 'package:voter_data_manage/domain/voter_list/usecases/enable_voter.dart';
 import 'package:voter_data_manage/domain/voter_list/usecases/get_voters.dart';
 import 'package:voter_data_manage/presentation/auth/bloc/auth_bloc.dart';
+import 'package:voter_data_manage/presentation/change_password/bloc/change_password_bloc.dart';
+import 'package:voter_data_manage/presentation/profile/bloc/profile_bloc.dart';
 import 'package:voter_data_manage/presentation/search/bloc/search_bloc.dart';
 import 'package:voter_data_manage/presentation/voter_list/bloc/voter_list_bloc.dart';
 
@@ -43,11 +47,15 @@ Future<void> init() async {
         enableVoter: sl(),
         deleteVoter: sl(),
       ));
+  sl.registerFactory(() => ProfileBloc(updateProfile: sl(), authBloc: sl()));
+  sl.registerFactory(() => ChangePasswordBloc(changePassword: sl()));
 
   // Use cases
   sl.registerLazySingleton(() => Login(sl()));
   sl.registerLazySingleton(() => GetLoggedInUser(sl()));
   sl.registerLazySingleton(() => Logout(sl()));
+  sl.registerLazySingleton(() => UpdateProfile(sl()));
+  sl.registerLazySingleton(() => ChangePassword(sl()));
   sl.registerLazySingleton(() => SearchVoter(sl()));
   sl.registerLazySingleton(() => GetVoters(sl()));
   sl.registerLazySingleton(() => DisableVoter(sl()));
